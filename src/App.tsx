@@ -97,10 +97,6 @@ function App() {
                 <Stack gap={4}>
                   <div>
                     <div className="eyebrow">New expense</div>
-                    <h2 className="h4 mb-2">Add the latest transaction</h2>
-                    <p className="card-copy mb-0">
-                      Everything stays in memory for now.
-                    </p>
                   </div>
 
                   <Form noValidate onSubmit={handleSubmit}>
@@ -127,6 +123,7 @@ function App() {
                         label="Tag or short description"
                       >
                         <Form.Control
+                          autoComplete="off"
                           list="expense-tag-suggestions"
                           placeholder="Tag or short description"
                           type="text"
@@ -145,10 +142,31 @@ function App() {
                         ))}
                       </datalist>
 
-                      <div className={error ? 'text-danger small' : 'helper-text'}>
-                        {error ||
-                          'Examples: Groceries, Fuel, Rent, Coffee. Existing tags appear as suggestions.'}
-                      </div>
+                      {error ? (
+                        <div className="text-danger small">{error}</div>
+                      ) : tagSuggestions.length ? (
+                        <div className="tag-picker">
+                          <div className="tag-picker-list">
+                            {tagSuggestions.map((suggestion) => (
+                              <button
+                                className={[
+                                  'tag-chip',
+                                  tag === suggestion ? 'tag-chip-active' : '',
+                                ]
+                                  .filter(Boolean)
+                                  .join(' ')}
+                                key={suggestion}
+                                type="button"
+                                onClick={() => {
+                                  setTag(suggestion)
+                                }}
+                              >
+                                {suggestion}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
 
                       <div className="d-grid">
                         <Button className="submit-button" size="lg" type="submit">
