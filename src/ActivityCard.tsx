@@ -1,5 +1,5 @@
 import React from 'react';
-import {Badge, Card, ListGroup} from 'react-bootstrap';
+import {Card, ListGroup} from 'react-bootstrap';
 
 import type {Expense} from './expense.ts';
 
@@ -15,12 +15,9 @@ export const ActivityCard: React.FC<ActivityCardProps> = function ({expenses, cu
             <Card.Body className="p-4">
                 <div className="section-heading">
                     <div>
-                        <div className="eyebrow">Activity</div>
+                        <div className="metric-label">Activity</div>
                         <h2 className="h4 mb-0">Recent expenses</h2>
                     </div>
-                    <Badge className="count-badge">
-                        {expenses.length} {expenses.length === 1 ? 'item' : 'items'}
-                    </Badge>
                 </div>
 
                 {expenses.length ? (
