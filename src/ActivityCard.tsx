@@ -23,7 +23,10 @@ export const ActivityCard: React.FC<ActivityCardProps> = function ({expenses, cu
                 {expenses.length ? (
                     <ListGroup variant="flush">
                         {expenses.map((expense) => (
-                            <ListGroup.Item className="expense-row px-0 py-3" key={expense.id}>
+                            <ListGroup.Item
+                                className="expense-row px-0 py-3"
+                                key={`${expense.createdAt}-${expense.tag}-${expense.amount}`}
+                            >
                                 <div className="d-flex justify-content-between gap-3">
                                     <div>
                                         <div className="fw-semibold">{expense.tag}</div>
